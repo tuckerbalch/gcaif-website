@@ -1,0 +1,770 @@
+/* GCAIF site styles
+   Palette and type choices are drawn from Emory Goizueta Business School's
+   published brand guidelines (goizueta.emory.edu/brand) and living style
+   guide (goizueta_theme/dist/style-guide). See README for source links and
+   the font-substitution note below. */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  /* Goizueta primary palette */
+  --emory-blue: #002f6c;       /* PMS 294 - primary dark blue */
+  --waterhub-blue: #0033a0;    /* PMS 286 - primary accent blue */
+  --eagle-blue: #0c2340;       /* PMS 289 - deepest navy, used for footer/hero */
+  --emory-yellow: #f2a900;     /* PMS 130 - primary gold/yellow */
+
+  /* Goizueta secondary palette (used sparingly, per brand guide) */
+  --candler-lake: #007dba;
+  --azure-horizon: #a4dbe8;
+  --scepter-gold: #b58500;
+
+  /* Neutrals */
+  --dogwood-white: #f6f6f6;
+  --blue-tint-10: #e4e7ef;
+  --yellow-tint-10: #fef6e6;
+  --gray-dark: #6a6868;
+  --ink: #1b2430;
+  --ink-light: #4c5766;
+  --bg: #ffffff;
+  --border: #e1e6ec;
+  --max-width: 1140px;
+
+  /* Semantic aliases used throughout this file */
+  --navy: var(--emory-blue);
+  --navy-dark: var(--eagle-blue);
+  --gold: var(--emory-yellow);
+  --gold-light: var(--yellow-tint-10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--waterhub-blue);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Headlines: Goizueta brand guide calls for headlines "more often than not"
+   in all-caps display sans (Resolve Sans in official materials; Archivo is
+   used here as a freely-licensed substitute with a similar wide weight
+   range). Body copy lead-ins/pull quotes borrow the old-style-serif contrast
+   role that Goudy Old Style plays in official materials (EB Garamond here). */
+h1, h2, h3, h4 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--navy);
+}
+
+h1, h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.lede, .callout, blockquote {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.2rem;
+}
+
+/* ============================================================
+   Tier 1 — School header. This belongs to Goizueta as a whole,
+   not to GCAIF specifically, and is meant to stay identical no
+   matter which Goizueta center's site you're looking at (mirrors
+   the fixed masthead used across goizueta.emory.edu/faculty/*
+   center pages). Keep this block free of center-specific styling
+   or content.
+   ============================================================ */
+header.school-header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+header.school-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.school-logo img {
+  height: 32px;
+  width: auto;
+  /* Minimum "SCHOOL" width per brand guide is 90px on web; this logo is
+     served live from goizueta.emory.edu (see README) so it always reflects
+     the current official mark. */
+}
+
+nav.school-utility {
+  display: flex;
+  gap: 24px;
+}
+
+nav.school-utility a {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+nav.school-utility a:hover {
+  color: var(--waterhub-blue);
+}
+
+/* ============================================================
+   Tier 2 — Center masthead. This is GCAIF's own identity band:
+   the same title and tagline on every page of this site (the
+   Goizueta pattern keeps its center name as the constant H1 even
+   while browsing sub-pages, relying on the tab bar below to show
+   which section you're in).
+   ============================================================ */
+.center-masthead {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+  color: white;
+  padding: 40px 0 34px;
+}
+
+.center-masthead .eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.center-masthead h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  color: white;
+}
+
+.center-masthead p.lede {
+  color: #d8e0ec;
+  max-width: 680px;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* ============================================================
+   Tier 3 — Center tab navigation. This is GCAIF's own "In this
+   Section" bar (Goizueta's term for per-center sub-navigation),
+   sitting directly below the masthead rather than merged into it.
+   ============================================================ */
+nav.center-nav {
+  background: var(--dogwood-white);
+  border-bottom: 3px solid var(--gold);
+}
+
+nav.center-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+nav.center-nav a {
+  display: inline-block;
+  padding: 14px 18px;
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+}
+
+nav.center-nav a:hover {
+  color: var(--waterhub-blue);
+}
+
+nav.center-nav a.active {
+  color: var(--waterhub-blue);
+  border-bottom-color: var(--waterhub-blue);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+.btn-primary:hover {
+  background: #ffbf33;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Wave divider - a nod to Goizueta's "wave" brand element: a forward-moving
+   connective graphic used between sections. Kept simple and in-palette per
+   brand guidance ("use in Goizueta's primary colors, sparingly"). */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: -1px;
+}
+
+/* Sections */
+section {
+  padding: 56px 0;
+}
+
+section.soft {
+  background: var(--dogwood-white);
+}
+
+section.tint-blue {
+  background: var(--blue-tint-10);
+}
+
+section h2 {
+  font-size: 1.6rem;
+  margin: 0 0 10px;
+}
+
+section .section-sub {
+  color: var(--ink-light);
+  margin: 0 0 32px;
+  max-width: 680px;
+  font-family: "EB Garamond", serif;
+  font-size: 1.1rem;
+}
+
+/* Cards / grids */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 900px) {
+  .grid-5,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 2px;
+  padding: 24px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.pillar {
+  text-align: center;
+  padding: 20px 12px;
+}
+
+.pillar h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+.pillar p {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+}
+
+.stat {
+  text-align: center;
+  border-top: none;
+  border-bottom: 3px solid var(--gold);
+}
+
+.stat .num {
+  font-family: "Archivo", sans-serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--navy);
+  display: block;
+}
+
+.stat .label {
+  color: var(--ink-light);
+  font-size: 0.95rem;
+}
+
+/* People - rectangular headshot cards, matching Goizueta faculty grid */
+.person {
+  background: white;
+}
+
+.person .photo {
+  width: 66%;
+  aspect-ratio: 1 / 1;
+  background: var(--blue-tint-10);
+  border: 1px solid var(--border);
+  margin: 0 auto 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-light);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.person .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Leadership page: fixed-size overrides so the director photo can be an
+   exact multiple of the advisory committee headshot size, independent of
+   each section's grid column width. */
+.committee-photo .photo {
+  width: 170px;
+}
+
+.director-photo .photo {
+  width: 255px; /* 1.5x the committee photo size */
+}
+
+.person h3 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.person .role {
+  color: var(--waterhub-blue);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.person p {
+  font-size: 0.93rem;
+  color: var(--ink-light);
+  margin: 0;
+}
+
+/* Faculty directory tiles - matches the card style used on Goizueta's own
+   faculty listing pages (e.g. goizueta.emory.edu/faculty/finance): circular
+   gold-ringed headshot beside name/title, a "View Profile" outline button
+   linking to the person's official Goizueta bio, and a dashed rule plus
+   solid gold bar beneath each card. */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 32px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 800px) {
+  .faculty-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faculty-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding-bottom: 22px;
+  border-bottom: 1px dashed var(--border);
+  position: relative;
+}
+
+.faculty-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 4px;
+  background: var(--gold);
+}
+
+.faculty-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  flex-shrink: 0;
+  background: var(--blue-tint-10);
+}
+
+.faculty-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faculty-info h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--navy);
+}
+
+.faculty-info .faculty-title {
+  color: var(--ink-light);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.faculty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 2px;
+}
+
+.faculty-link:hover {
+  background: var(--navy);
+  color: white;
+}
+
+/* Timeline / list items for speakers, awards */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.entry {
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+}
+
+.entry .meta {
+  color: var(--waterhub-blue);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.entry h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.entry p {
+  margin: 0;
+  color: var(--ink-light);
+  font-family: "EB Garamond", serif;
+  font-size: 1.05rem;
+}
+
+/* Publications list - Google Scholar-style citations grouped by year. */
+.pub-year {
+  margin: 32px 0 10px;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-year:first-of-type {
+  margin-top: 4px;
+}
+
+.pub-list {
+  margin: 0 0 4px;
+  padding-left: 20px;
+}
+
+.pub-list li {
+  margin-bottom: 9px;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+.cite-wrap {
+  white-space: nowrap;
+}
+
+.cite-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--waterhub-blue);
+  cursor: pointer;
+}
+
+.cite-link:hover {
+  text-decoration: underline;
+}
+
+.cite-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 31, 58, 0.55);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.cite-modal-overlay.open {
+  display: flex;
+}
+
+.cite-modal {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.cite-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cite-modal-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.cite-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-light);
+  padding: 4px 8px;
+}
+
+.cite-modal-close:hover {
+  color: var(--ink);
+}
+
+.cite-modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+.cite-modal-body pre {
+  background: var(--bg-soft, #f4f6f8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink);
+  margin: 0;
+}
+
+.cite-modal-footer {
+  padding: 12px 20px 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cite-copy-btn {
+  font-size: 0.85rem;
+  padding: 8px 16px;
+}
+
+.pub-list li .pub-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pub-list li strong a {
+  color: var(--waterhub-blue);
+  text-decoration: none;
+}
+
+.pub-list li strong a:hover {
+  text-decoration: underline;
+}
+
+/* Pull quote / callout */
+.callout {
+  background: var(--blue-tint-10);
+  border-left: 4px solid var(--gold);
+  padding: 22px 26px;
+  color: var(--navy-dark);
+}
+
+/* Footer - structured to echo goizueta.emory.edu (address, contact, social,
+   sub-footer with university links + copyright) */
+footer.site-footer {
+  background: var(--navy-dark);
+  color: #c7d1de;
+  font-size: 0.9rem;
+}
+
+footer.site-footer .footer-main {
+  padding: 44px 0 32px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+footer.site-footer .footer-main strong {
+  color: white;
+  font-family: "Archivo", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+
+footer.site-footer a {
+  color: var(--gold);
+}
+
+footer.site-footer .sub-footer {
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #93a1b3;
+}
+
+footer.site-footer .sub-footer a {
+  color: #c7d1de;
+  margin-right: 16px;
+}
+
+/* Mobile nav */
+@media (max-width: 700px) {
+  nav.center-nav a {
+    padding: 10px 12px;
+    font-size: 0.75rem;
+  }
+  .center-masthead h1 {
+    font-size: 1.6rem;
+  }
+  nav.school-utility {
+    gap: 14px;
+  }
+}
